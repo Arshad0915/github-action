@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    runs-on: [self-hosted,linux]
+    runs-on: ubuntu-latest
 
     steps:
       - name: checkout code
@@ -23,7 +23,8 @@ jobs:
         run: |
           if ! command -v mvn &> /dev/null;then
             echo "Maven not found.Installing..."
-            sudo dnf install -y maven
+            sudo apt-get update
+            sudo apt-get install -y maven
           else
             echo "maven is already installed"
           fi
@@ -50,7 +51,6 @@ jobs:
       - name: install sonar qube scanner cli
         run: |
           if [ ! -d "$HOME/sonar-scanner-cli" ]; then
-
             echo "downloading sonarqube scanner cli..."
             wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-7.3.0.5189-linux-x64.zip -O /tmp/sonar-scanner.zip
             unzip /tmp/sonar-scanner.zip -d $HOME
@@ -69,9 +69,8 @@ jobs:
           -Dsonar.host.url="$SONAR_HOST_URL" \
           -Dsonar.token="$SONAR_TOKEN"
 
-
   deploy:
-    runs-on: [self-hosted,linux]
+    runs-on: ubuntu-latest
     needs: build
     environment: production
 
