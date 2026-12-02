@@ -77,3 +77,4 @@ jobs:
       - name: verify deployment
         run: |
           curl -l http://${{ secrets.TOMCAT_HOST }}/myapp
+
